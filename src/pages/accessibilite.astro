@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Déclaration d'Accessibilité - AGETIC | Mali" description="Déclaration de conformité aux règles d'accessibilité numérique de l'AGETIC Mali.">
+  <main id="main-content">
+    
+    <div class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Fil d'Ariane">
+          <a href="/">Accueil</a> &gt; <span>Accessibilité</span>
+        </nav>
+        <h1>Déclaration d'Accessibilité</h1>
+      </div>
+    </div>
+
+    <section class="section" style="background-color: var(--color-white);">
+      <div class="container">
+        <div style="max-width: 800px; line-height: 1.8;">
+          <h2>Engagement de l'AGETIC</h2>
+          <p style="margin-bottom: 20px;">
+            L'Agence des Technologies de l'Information et de la Communication (AGETIC) s'engage à rendre ses sites internet, applications mobiles et progiciels accessibles conformément à l'article relatif à l'égal accès des citoyens aux services publics numériques et aux normes internationales d'accessibilité du Web (WCAG 2.1 / RGAA).
+          </p>
+          <p style="margin-bottom: 30px;">
+            Cette déclaration d'accessibilité s'applique au présent site institutionnel de l'AGETIC.
+          </p>
+
+          <h2 style="margin-top: 30px;">État de Conformité</h2>
+          <p style="margin-bottom: 20px;">
+            Ce site internet est <strong>partiellement conforme</strong> avec les critères d'accessibilité RGAA (Référentiel Général d'Amélioration de l'Accessibilité), en raison des non-conformités et des dérogations énumérées ci-dessous :
+          </p>
+          <ul style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; padding-left: 20px; list-style-type: disc;">
+            <li>Certains documents PDF de rapports d'activité antérieurs ou de décrets réglementaires numérisés ne possèdent pas de couche de texte accessible ni de structure de balisage sémantique.</li>
+            <li>Quelques éléments graphiques d'arrière-plan ou illustrations issues de communiqués de presse numérisés peuvent ne pas proposer de description textuelle alternative équivalente (attribut alt).</li>
+          </ul>
+
+          <h2 style="margin-top: 30px;">Technologies Utilisées pour le Site</h2>
+          <p style="margin-bottom: 20px;">
+            L'accessibilité de ce site s'appuie sur les technologies Web suivantes :
+          </p>
+          <ul style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 30px; padding-left: 20px; list-style-type: square;">
+            <li>HTML5</li>
+            <li>CSS3 (Design responsive, contrastes de couleurs accrus)</li>
+            <li>Javascript (gestion du menu de navigation responsive)</li>
+          </ul>
+
+          <h2 style="margin-top: 30px;">Amélioration et Retour d'Information</h2>
+          <p style="margin-bottom: 20px;">
+            Si vous ne parvenez pas à accéder à un contenu ou à un service de ce site, vous pouvez contacter le responsable de l'accessibilité de l'AGETIC pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme :
+          </p>
+          <ul style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; padding-left: 20px; list-style-type: none;">
+            <li><strong>Par courriel :</strong> accessibilite@agetic.gouv.ml</li>
+            <li><strong>Par téléphone :</strong> +223 20 23 04 04</li>
+            <li><strong>Par courrier physique :</strong> Service Accessibilité Numérique, AGETIC, Bibliothèque Nationale, ACI 2000, Bamako, Mali</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</Layout>

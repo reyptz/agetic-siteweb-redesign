@@ -1,0 +1,149 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contact & Prise de Rendez-vous - AGETIC | Mali" description="Contactez la Direction de l'AGETIC Mali ou sollicitez un rendez-vous en ligne avec nos départements techniques.">
+  <main id="main-content">
+    
+    <div class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Fil d'Ariane">
+          <a href="/">Accueil</a> &gt; <span>Contact</span> &gt; <span>Coordonnées & RDV</span>
+        </nav>
+        <h1>Contact & Prise de Rendez-vous</h1>
+      </div>
+    </div>
+
+    <section class="section" style="background-color: var(--color-white);">
+      <div class="container">
+        <div class="grid-2">
+          
+          <!-- Bloc 1: Formulaire de Contact -->
+          <div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 20px; color: var(--color-primary-dark);">Envoyer un Message Administratif</h2>
+            <form id="contactForm" style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                  <label for="contactNom" class="form-label">Nom *</label>
+                  <input type="text" id="contactNom" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="contactPrenom" class="form-label">Prénom *</label>
+                  <input type="text" id="contactPrenom" class="form-control" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contactOrg" class="form-label">Ministère / Organisme public</label>
+                <input type="text" id="contactOrg" class="form-control" placeholder="Ex: Ministère de l'Économie" />
+              </div>
+              <div class="form-group">
+                <label for="contactEmail" class="form-label">Adresse E-mail *</label>
+                <input type="email" id="contactEmail" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="contactSujet" class="form-label">Objet de la demande *</label>
+                <select id="contactSujet" class="form-control" required>
+                  <option value="">Sélectionnez un motif</option>
+                  <option value="messagerie">Problème Messagerie (.gouv.ml)</option>
+                  <option value="hebergement">Demande d'hébergement / VPS</option>
+                  <option value="rina">Raccordement Intranet (RINA)</option>
+                  <option value="egesco">Support eGESCO / AGIC</option>
+                  <option value="autre">Autre demande administrative</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contactMessage" class="form-label">Message *</label>
+                <textarea id="contactMessage" class="form-control" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Envoyer le message</button>
+            </form>
+            <div id="contactSuccess" style="display: none; margin-top: 16px; padding: 16px; background-color: rgba(17, 169, 59, 0.15); border-left: 4px solid #11A93B; border-radius: var(--radius-sm); color: #0b5e20;">
+              Votre message a été transmis avec succès. Le secrétariat administratif vous répondra dans les plus brefs délais.
+            </div>
+          </div>
+
+          <!-- Bloc 2: Demande de Rendez-vous -->
+          <div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 20px; color: var(--color-primary-dark);">Solliciter un Rendez-vous Officiel</h2>
+            <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.6;">
+              Pour rencontrer l'un de nos directeurs ou responsables techniques, veuillez renseigner le calendrier de planification. Les demandes sont soumises à validation préalable sous 24 heures ouvrées.
+            </p>
+            <form id="rdvForm" style="display: flex; flex-direction: column; gap: 16px; background-color: var(--color-light); padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+              <div class="form-group">
+                <label for="rdvInterlocuteur" class="form-label">Service ou Direction ciblé *</label>
+                <select id="rdvInterlocuteur" class="form-control" required>
+                  <option value="">Sélectionnez le service</option>
+                  <option value="dg">Direction Générale (DG)</option>
+                  <option value="dir">Infrastructures & Réseaux (RINA)</option>
+                  <option value="das">Applications & Systèmes (eGESCO, AGIC)</option>
+                  <option value="cyber">Direction de la Cybersécurité</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                  <label for="rdvDate" class="form-label">Date souhaitée *</label>
+                  <input type="date" id="rdvDate" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="rdvHeure" class="form-label">Créneau horaire *</label>
+                  <select id="rdvHeure" class="form-control" required>
+                    <option value="">Sélectionnez l'heure</option>
+                    <option value="09:00">09h00 - 10h00</option>
+                    <option value="10:30">10h30 - 11h30</option>
+                    <option value="14:00">14h00 - 15h00</option>
+                    <option value="15:30">15h30 - 16h30</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="rdvMotif" class="form-label">Objet précis de la réunion *</label>
+                <input type="text" id="rdvMotif" class="form-control" placeholder="Ex: Cadrage interconnexion DSI" required />
+              </div>
+              <button type="submit" class="btn btn-secondary" style="align-self: flex-start;">Soumettre la demande de RDV</button>
+            </form>
+            <div id="rdvSuccess" style="display: none; margin-top: 16px; padding: 16px; background-color: rgba(17, 169, 59, 0.15); border-left: 4px solid #11A93B; border-radius: var(--radius-sm); color: #0b5e20;">
+              Votre demande de rendez-vous a été enregistrée. Une notification de confirmation ou de modification vous sera envoyée par e-mail dans les prochaines 24h.
+            </div>
+
+            <!-- Coordonnées fixes -->
+            <div style="margin-top: 40px; border-top: 1px solid var(--color-border); padding-top: 30px;">
+              <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--color-primary-dark);">Adresse de l'Agence</h3>
+              <p style="font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.6;">
+                AGETIC - Bibliothèque Nationale, ACI 2000, Bamako, Mali<br/>
+                Téléphone administration : +223 20 23 04 04<br/>
+                Email général : info@agetic.gouv.ml
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</Layout>
+
+<script>
+  // Script de validation simulée (Conformément au fonctionnement statique d'Astro)
+  const contactForm = document.getElementById('contactForm');
+  const contactSuccess = document.getElementById('contactSuccess');
+  
+  if (contactForm && contactSuccess) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      contactForm.style.display = 'none';
+      contactSuccess.style.display = 'block';
+    });
+  }
+
+  const rdvForm = document.getElementById('rdvForm');
+  const rdvSuccess = document.getElementById('rdvSuccess');
+
+  if (rdvForm && rdvSuccess) {
+    rdvForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      rdvForm.style.display = 'none';
+      rdvSuccess.style.display = 'block';
+    });
+  }
+</script>

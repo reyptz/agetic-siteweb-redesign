@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Ressources Documentaires - AGETIC | Mali" description="Accédez aux ressources documentaires officielles de l'AGETIC : textes législatifs, décrets, guides utilisateurs et rapports officiels.">
+  <main id="main-content">
+    
+    <div class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Fil d'Ariane">
+          <a href="/">Accueil</a> &gt; <span>Ressources</span> &gt; <span>Documents officiels</span>
+        </nav>
+        <h1>Ressources Documentaires</h1>
+      </div>
+    </div>
+
+    <section class="section" style="background-color: var(--color-white);">
+      <div class="container">
+        <div style="max-width: 800px; margin-bottom: 40px;">
+          <h2>Centre de Téléchargement et de Documentation</h2>
+          <p style="color: var(--color-text-muted);">
+            Retrouvez l'ensemble des textes législatifs régissant l'agence, l'organisation de la sécurité nationale, ainsi que les guides techniques pour configurer vos accès administratifs.
+          </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+          
+          <!-- Bloc 1: Textes Reglementaires -->
+          <div>
+            <h3 style="border-bottom: 2px solid var(--color-primary); padding-bottom: 8px; margin-bottom: 20px; color: var(--color-primary-dark);">
+              Textes Législatifs et Réglementaires
+            </h3>
+            <ul style="display: flex; flex-direction: column; gap: 16px;">
+              <li style="border: 1px solid var(--color-border); padding: 16px; border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <h4 style="font-size: 0.95rem; margin-bottom: 4px;">Loi N°05-002 du 10 janvier 2005</h4>
+                  <p style="font-size: 0.8rem; color: var(--color-text-muted);">Loi portant création de l'AGETIC - PDF (1.2 Mo)</p>
+                </div>
+                <a href="#" class="btn btn-outline btn-sm" aria-label="Télécharger la Loi N°05-002">Télécharger</a>
+              </li>
+              <li style="border: 1px solid var(--color-border); padding: 16px; border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <h4 style="font-size: 0.95rem; margin-bottom: 4px;">Décret N°05-001/P-RM du 10 janvier 2005</h4>
+                  <p style="font-size: 0.8rem; color: var(--color-text-muted);">Décret fixant l'organisation et le fonctionnement - PDF (980 Ko)</p>
+                </div>
+                <a href="#" class="btn btn-outline btn-sm" aria-label="Télécharger le Décret N°05-001">Télécharger</a>
+              </li>
+              <li style="border: 1px solid var(--color-border); padding: 16px; border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <h4 style="font-size: 0.95rem; margin-bottom: 4px;">Politique Nationale des TIC (PN-TIC)</h4>
+                  <p style="font-size: 0.8rem; color: var(--color-text-muted);">Document stratégique national - PDF (3.4 Mo)</p>
+                </div>
+                <a href="#" class="btn btn-outline btn-sm" aria-label="Télécharger la PN-TIC">Télécharger</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Bloc 2: Guides et Notices techniques -->
+          <div>
+            <h3 style="border-bottom: 2px solid var(--color-primary); padding-bottom: 8px; margin-bottom: 20px; color: var(--color-primary-dark);">
+              Guides Techniques et Sécurité
+            </h3>
+            <ul style="display: flex; flex-direction: column; gap: 16px;">
+              <li style="border: 1px solid var(--color-border); padding: 16px; border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <h4 style="font-size: 0.95rem; margin-bottom: 4px;">Guide de configuration - Messagerie .gouv.ml</h4>
+                  <p style="font-size: 0.8rem; color: var(--color-text-muted);">Notice de paramétrage (Outlook, Mobile, Webmail) - PDF (2.1 Mo)</p>
+                </div>
+                <a href="#" class="btn btn-outline btn-sm" aria-label="Télécharger le guide de messagerie">Télécharger</a>
+              </li>
+              <li style="border: 1px solid var(--color-border); padding: 16px; border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <h4 style="font-size: 0.95rem; margin-bottom: 4px;">Charte d'Utilisation des Réseaux de l'État</h4>
+                  <p style="font-size: 0.8rem; color: var(--color-text-muted);">Droits et devoirs des agents publics - PDF (650 Ko)</p>
+                </div>
+                <a href="#" class="btn btn-outline btn-sm" aria-label="Télécharger la charte réseau">Télécharger</a>
+              </li>
+              <li style="border: 1px solid var(--color-border); padding: 16px; border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <h4 style="font-size: 0.95rem; margin-bottom: 4px;">Guide de Bonnes Pratiques en Cybersécurité</h4>
+                  <p style="font-size: 0.8rem; color: var(--color-text-muted);">Sensibilisation des agents de l'administration - PDF (1.5 Mo)</p>
+                </div>
+                <a href="#" class="btn btn-outline btn-sm" aria-label="Télécharger le guide de cybersécurité">Télécharger</a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</Layout>

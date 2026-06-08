@@ -1,0 +1,260 @@
+---
+---
+<!-- Barre du Drapeau National Malien -->
+<div class="drapeau-bar" aria-hidden="true">
+  <div class="drapeau-vert"></div>
+  <div class="drapeau-jaune"></div>
+  <div class="drapeau-rouge"></div>
+</div>
+
+<!-- Barre Gouvernementale Administrative -->
+<div class="gov-bar">
+  <div class="container gov-bar-content">
+    <div class="gov-bar-left">
+      <span>RÉPUBLIQUE DU MALI</span>
+      <span style="opacity: 0.5;">|</span>
+      <span>Un Peuple - Un But - Une Foi</span>
+    </div>
+    <div class="gov-bar-right">
+      <a href="tel:+22320230404" class="gov-bar-link" aria-label="Téléphone de l'AGETIC">Tél: +223 20 23 04 04</a>
+      <a href="mailto:info@agetic.gouv.ml" class="gov-bar-link" aria-label="Email de l'AGETIC">Email: info@agetic.gouv.ml</a>
+    </div>
+  </div>
+</div>
+
+<header class="main-header">
+  <div class="container header-container">
+    <a href="/" class="brand-logo" aria-label="Retour à l'accueil de l'AGETIC">
+      <div class="logo-text">AGETIC</div>
+      <div class="logo-sub">Agence des Technologies de l'Information<br/>et de la Communication</div>
+    </a>
+
+    <!-- Hamburger Button (Mobile) -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="mainNav">
+      <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="12" x2="21" y2="12" class="line-1"></line>
+        <line x1="3" y1="6" x2="21" y2="6" class="line-2"></line>
+        <line x1="3" y1="18" x2="21" y2="18" class="line-3"></line>
+      </svg>
+    </button>
+
+    <!-- Navigation principale -->
+    <nav class="main-nav" id="mainNav" aria-label="Menu principal">
+      <ul class="nav-list">
+        <li><a href="/" class="nav-link">Accueil</a></li>
+        <li class="has-dropdown">
+          <button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+            L'Agence
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="dropdown-arrow"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="/a-propos">À propos</a></li>
+            <li><a href="/missions">Missions & Attributions</a></li>
+            <li><a href="/organisation">Organisation & Équipe</a></li>
+          </ul>
+        </li>
+        <li><a href="/services" class="nav-link">Services</a></li>
+        <li><a href="/actualites" class="nav-link">Actualités</a></li>
+        <li><a href="/appels-offres" class="nav-link">Marchés Publics</a></li>
+        <li><a href="/ressources" class="nav-link">Ressources</a></li>
+        <li><a href="/contact" class="btn btn-secondary btn-sm nav-cta">Contact & RDV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .main-header {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--header-height);
+  }
+  .brand-logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .logo-text {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    line-height: 1;
+    letter-spacing: 0.05em;
+  }
+  .logo-sub {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin-top: 2px;
+  }
+
+  /* Navigation */
+  .main-nav {
+    display: flex;
+    align-items: center;
+  }
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  .nav-link:hover, .nav-link:focus {
+    color: var(--color-primary);
+    background-color: var(--color-light);
+  }
+
+  /* Dropdown logic */
+  .has-dropdown {
+    position: relative;
+  }
+  .dropdown-toggle {
+    display: flex;
+    align-items: center;
+  }
+  .dropdown-arrow {
+    transition: transform var(--transition);
+  }
+  .has-dropdown:hover .dropdown-arrow,
+  .has-dropdown:focus-within .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    min-width: 220px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: var(--transition);
+    padding: 8px 0;
+    z-index: 10;
+  }
+  .has-dropdown:hover .dropdown-menu,
+  .has-dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .dropdown-menu a {
+    display: block;
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    font-weight: 550;
+    color: var(--color-text);
+  }
+  .dropdown-menu a:hover {
+    background-color: var(--color-light);
+    color: var(--color-primary);
+  }
+
+  /* Mobile menu styles */
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  @media (max-width: 992px) {
+    .menu-toggle {
+      display: block;
+    }
+    .main-nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background-color: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md);
+      display: none;
+      padding: 20px 24px;
+    }
+    .main-nav.active {
+      display: block;
+    }
+    .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+    .has-dropdown .dropdown-menu {
+      position: static;
+      border: none;
+      box-shadow: none;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      padding-left: 20px;
+      display: none;
+    }
+    .has-dropdown.active .dropdown-menu {
+      display: block;
+    }
+    .nav-cta {
+      margin-top: 8px;
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  // Mobile Hamburger Toggle
+  const toggleBtn = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+
+  if (toggleBtn && mainNav) {
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mainNav.classList.toggle('active');
+    });
+  }
+
+  // Mobile Dropdown toggles
+  const dropdownToggles = document.querySelectorAll('.has-dropdown');
+  dropdownToggles.forEach(dropdown => {
+    const btn = dropdown.querySelector('.dropdown-toggle');
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        if (window.innerWidth <= 992) {
+          e.preventDefault();
+          dropdown.classList.toggle('active');
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!isExpanded));
+        }
+      });
+    }
+  });
+</script>

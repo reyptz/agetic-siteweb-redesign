@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Services Proposés - AGETIC | Mali" description="Découvrez les services numériques proposés par l'AGETIC : Messagerie gouvernementale, Intranet de l'État, eGESCO Plus, AGIC et hébergement sécurisé.">
+  <main id="main-content">
+    
+    <div class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Fil d'Ariane">
+          <a href="/">Accueil</a> &gt; <span>Services</span> &gt; <span>Services Proposés</span>
+        </nav>
+        <h1>Services Proposés aux Usagers</h1>
+      </div>
+    </div>
+
+    <section class="section" style="background-color: var(--color-white);">
+      <div class="container">
+        <div style="max-width: 800px; margin-bottom: 50px;">
+          <h2>Infrastructures et Plateformes Collaboratives de l'État</h2>
+          <p style="color: var(--color-text-muted); font-size: 1.05rem;">
+            L'AGETIC met à la disposition des ministères, institutions publiques et agents de l'État un ensemble de services et de plateformes numériques sécurisés pour fluidifier le travail administratif et assurer la souveraineté des données de la République du Mali.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 40px;">
+          
+          <!-- Service 1 -->
+          <div id="messagerie" style="display: grid; grid-template-columns: 80px 1fr; gap: 24px; border-bottom: 1px solid var(--color-border); padding-bottom: 30px;">
+            <div style="width: 64px; height: 64px; color: var(--color-primary); background-color: var(--color-light); border-radius: var(--radius-md); display: grid; place-items: center; flex-shrink: 0;" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 8px;">Messagerie Collaboratif de l'État</h3>
+              <p style="color: var(--color-text-muted); margin-bottom: 16px;">
+                L'AGETIC déploie et administre la solution de messagerie électronique officielle de l'administration malienne. Chaque agent public bénéficie d'une adresse sécurisée sous le domaine de souveraineté `.gouv.ml` avec des fonctionnalités collaboratives avancées (agendas partagés, gestion des tâches, annuaire des services de l'État, authentification multifacteur).
+              </p>
+              <a href="https://collab.gouv.ml" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Accéder au portail de messagerie</a>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div id="rina" style="display: grid; grid-template-columns: 80px 1fr; gap: 24px; border-bottom: 1px solid var(--color-border); padding-bottom: 30px;">
+            <div style="width: 64px; height: 64px; color: var(--color-primary); background-color: var(--color-light); border-radius: var(--radius-md); display: grid; place-items: center; flex-shrink: 0;" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 8px;">Intranet National de l'Administration (RINA)</h3>
+              <p style="color: var(--color-text-muted); margin-bottom: 16px;">
+                Le RINA est le réseau fédérateur sécurisé interconnectant les institutions publiques, les ministères et les services déconcentrés de l'État. L'AGETIC assure l'administration, le routage et le filtrage de ce réseau pour garantir des débits optimaux, la disponibilité des liaisons et la sécurité des données internes de l'administration.
+              </p>
+              <a href="/contact" class="btn btn-outline btn-sm">Demande de raccordement réseau</a>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div id="egesco" style="display: grid; grid-template-columns: 80px 1fr; gap: 24px; border-bottom: 1px solid var(--color-border); padding-bottom: 30px;">
+            <div style="width: 64px; height: 64px; color: var(--color-primary); background-color: var(--color-light); border-radius: var(--radius-md); display: grid; place-items: center; flex-shrink: 0;" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 8px;">eGESCO Plus : Dématérialisation du Courrier Administratif</h3>
+              <p style="color: var(--color-text-muted); margin-bottom: 16px;">
+                Le logiciel eGESCO Plus permet la gestion moderne, le suivi et la numérisation des courriers administratifs entrants et sortants dans les ministères et organismes d'État. Ce système réduit drastiquement les délais de traitement des dossiers physiques et fiabilise la traçabilité des échanges de documents officiels.
+              </p>
+              <span class="badge badge-primary">Disponible en intranet</span>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div id="agic" style="display: grid; grid-template-columns: 80px 1fr; gap: 24px; border-bottom: 1px solid var(--color-border); padding-bottom: 30px;">
+            <div style="width: 64px; height: 64px; color: var(--color-primary); background-color: var(--color-light); border-radius: var(--radius-md); display: grid; place-items: center; flex-shrink: 0;" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 8px;">AGIC & Archivage Électronique</h3>
+              <p style="color: var(--color-text-muted); margin-bottom: 16px;">
+                AGIC est la solution d'archivage électronique sécurisée de l'administration malienne. Elle permet de conserver, classer et indexer les documents administratifs de valeur probante à long terme, conformément aux réglementations de gestion des archives publiques nationales.
+              </p>
+              <span class="badge badge-primary">Hébergement Souverain</span>
+            </div>
+          </div>
+
+          <!-- Service 5 -->
+          <div id="nom-domaine" style="display: grid; grid-template-columns: 80px 1fr; gap: 24px;">
+            <div style="width: 64px; height: 64px; color: var(--color-primary); background-color: var(--color-light); border-radius: var(--radius-md); display: grid; place-items: center; flex-shrink: 0;" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 8px;">Gestion des noms de domaine et hébergement</h3>
+              <p style="color: var(--color-text-muted); margin-bottom: 16px;">
+                L'AGETIC administre et gère les extensions de noms de domaine officiels du Mali (notamment les sous-domaines institutionnels en `.ml`, `.gouv.ml`, `.edu.ml`). Elle fournit des services d'hébergement Web et de serveurs virtuels (VPS/dédiés) au sein de ses infrastructures physiques sécurisées.
+              </p>
+              <a href="/contact" class="btn btn-outline btn-sm">Faire une demande d'hébergement</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</Layout>

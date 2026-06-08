@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Organisation et Équipe - AGETIC | Mali" description="Découvrez la structure organisationnelle de l'AGETIC Mali, son Conseil d'Administration, sa Direction Générale et ses départements techniques.">
+  <main id="main-content">
+    
+    <div class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Fil d'Ariane">
+          <a href="/">Accueil</a> &gt; <span>L'Agence</span> &gt; <span>Organisation & Équipe</span>
+        </nav>
+        <h1>Organisation et Équipe</h1>
+      </div>
+    </div>
+
+    <section class="section" style="background-color: var(--color-white);">
+      <div class="container layout-with-sidebar">
+        <div>
+          <h2>Les Organes de Gestion</h2>
+          <p style="margin-bottom: 25px;">
+            Pour accomplir ses missions de modernisation et d'administration numérique du pays, l'AGETIC s'appuie sur une structure organisationnelle claire et réglementaire, composée de trois instances principales de gestion :
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 24px; margin-bottom: 40px;">
+            <div style="border: 1px solid var(--color-border); padding: 20px; border-radius: var(--radius-md);">
+              <h3 style="color: var(--color-primary); margin-bottom: 10px;">1. Le Conseil d'Administration (CA)</h3>
+              <p style="font-size: 0.95rem; color: var(--color-text-muted);">
+                Le Conseil d'Administration est l'organe suprême de délibération de l'agence. Il définit les orientations stratégiques, valide le programme d'activités annuel, examine le budget et approuve les comptes. Il est composé de représentants des ministères clés (Communication, Finances, Administration Territoriale) et d'experts du secteur. Le Conseil d'Administration est présidé par le Ministre chargé des Technologies de l'Information et de la Communication.
+              </p>
+            </div>
+
+            <div style="border: 1px solid var(--color-border); padding: 20px; border-radius: var(--radius-md);">
+              <h3 style="color: var(--color-primary); margin-bottom: 10px;">2. La Direction Générale (DG)</h3>
+              <p style="font-size: 0.95rem; color: var(--color-text-muted);">
+                La Direction Générale assure la gestion quotidienne et l'exécution opérationnelle des décisions prises par le Conseil d'Administration. Elle est dirigée par <strong>M. Mohamed Assalia Boncana</strong>, Directeur Général, assisté d'un Directeur Général Adjoint (DGA) et d'un cabinet de conseillers techniques. La DG coordonne l'ensemble des départements et directions de l'agence.
+              </p>
+            </div>
+
+            <div style="border: 1px solid var(--color-border); padding: 20px; border-radius: var(--radius-md);">
+              <h3 style="color: var(--color-primary); margin-bottom: 10px;">3. Le Comité de Gestion</h3>
+              <p style="font-size: 0.95rem; color: var(--color-text-muted);">
+                Le Comité de Gestion est un organe de consultation et d'assistance interne pour le Directeur Général. Il est composé des directeurs de département et des chefs de service de l'agence. Il se réunit régulièrement pour analyser l'avancement des grands projets et assurer le bon fonctionnement administratif et logistique des équipes.
+              </p>
+            </div>
+          </div>
+
+          <h2>Directions Techniques & Services</h2>
+          <p style="margin-bottom: 25px;">
+            L'expertise technique et opérationnelle de l'AGETIC est structurée en plusieurs directions de métiers :
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px;">
+            <div style="background-color: var(--color-light); padding: 20px; border-radius: var(--radius-sm);">
+              <h4 style="color: var(--color-primary-dark); margin-bottom: 8px;">Direction des Infrastructures & Réseaux</h4>
+              <p style="font-size: 0.9rem; color: var(--color-text-muted);">
+                Responsable du déploiement, de la maintenance et de la supervision du Réseau Intranet National de l'Administration (RINA) et des télécoms.
+              </p>
+            </div>
+            
+            <div style="background-color: var(--color-light); padding: 20px; border-radius: var(--radius-sm);">
+              <h4 style="color: var(--color-primary-dark); margin-bottom: 8px;">Direction des Applications & Systèmes</h4>
+              <p style="font-size: 0.9rem; color: var(--color-text-muted);">
+                En charge du développement et de la maintenance des plateformes logicielles gouvernementales (eGESCO Plus, AGIC, portails web ministériels).
+              </p>
+            </div>
+
+            <div style="background-color: var(--color-light); padding: 20px; border-radius: var(--radius-sm);">
+              <h4 style="color: var(--color-primary-dark); margin-bottom: 8px;">Direction de la Cybersécurité</h4>
+              <p style="font-size: 0.9rem; color: var(--color-text-muted);">
+                Supervise la protection des serveurs de l'État, administre les solutions de pare-feu et coordonne la réponse aux incidents de sécurité.
+              </p>
+            </div>
+
+            <div style="background-color: var(--color-light); padding: 20px; border-radius: var(--radius-sm);">
+              <h4 style="color: var(--color-primary-dark); margin-bottom: 8px;">Direction Administration & Finances</h4>
+              <p style="font-size: 0.9rem; color: var(--color-text-muted);">
+                Assure la gestion budgétaire, comptable, la gestion des ressources humaines et le suivi des achats et marchés publics.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar" aria-label="Menu de section">
+          <h3 class="sidebar-title">L'Agence</h3>
+          <ul class="sidebar-menu">
+            <li><a href="/a-propos">À propos</a></li>
+            <li><a href="/missions">Missions & Attributions</a></li>
+            <li><a href="/organisation" class="active">Organisation & Équipe</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+</Layout>

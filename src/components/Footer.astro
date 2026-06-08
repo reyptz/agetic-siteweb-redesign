@@ -1,0 +1,194 @@
+---
+---
+<footer class="footer">
+  <div class="container footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">AGETIC</div>
+      <div class="footer-desc">
+        Agence des Technologies de l'Information et de la Communication. Établissement public à caractère administratif (EPA) du Mali, pilier de la modernisation numérique de l'État.
+      </div>
+    </div>
+    
+    <div class="footer-links">
+      <h3 class="footer-title">Navigation</h3>
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/a-propos">À propos de l'AGETIC</a></li>
+        <li><a href="/services">Services aux usagers</a></li>
+        <li><a href="/actualites">Actualités & Événements</a></li>
+        <li><a href="/appels-offres">Appels d'offres</a></li>
+        <li><a href="/ressources">Ressources documentaires</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h3 class="footer-title">Contact & Localisation</h3>
+      <p class="contact-info">
+        <strong>Adresse :</strong> Bibliothèque Nationale, ACI 2000, Bamako, République du Mali
+      </p>
+      <p class="contact-info">
+        <strong>Téléphone :</strong> +223 20 23 04 04
+      </p>
+      <p class="contact-info">
+        <strong>E-mail :</strong> info@agetic.gouv.ml
+      </p>
+    </div>
+
+    <div class="footer-platforms">
+      <h3 class="footer-title">Services en ligne</h3>
+      <ul>
+        <li><a href="https://collab.gouv.ml" target="_blank" rel="noopener noreferrer">Messagerie Collaboratif (.gouv.ml)</a></li>
+        <li><a href="/contact">Demander un rendez-vous</a></li>
+        <li><a href="/services#egesco">eGESCO Plus - Suivi Courrier</a></li>
+        <li><a href="/services#agic">AGIC - Archivage Électronique</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-container">
+      <div class="copyright-notice">
+        <p>
+          &copy; 2026 Agence des Technologies de l'Information et de la Communication (AGETIC). Tous droits réservés.
+        </p>
+        <p class="copyright-details">
+          L'ensemble des textes, médias, codes sources, données structurelles et documentations présents sur ce site internet font l'objet d'une protection stricte et exclusive au titre des réglementations nationales et internationales relatives à la propriété intellectuelle et aux droits d'auteur. Toute reproduction, modification, diffusion ou exploitation commerciale non autorisée, intégrale ou partielle, est formellement interdite sous peine de poursuites judiciaires.
+        </p>
+      </div>
+      <div class="footer-legal-links">
+        <a href="/cgu">Conditions Générales d'Utilisation</a>
+        <span class="separator">|</span>
+        <a href="/confidentialite">Politique de Confidentialité</a>
+        <span class="separator">|</span>
+        <a href="/accessibilite">Déclaration d'Accessibilité</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: var(--color-dark);
+    color: #CFDDD6;
+    border-top: 4px solid var(--color-secondary);
+    padding: 60px 0 0;
+    font-size: 0.95rem;
+  }
+  .footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+    gap: 40px;
+    padding-bottom: 40px;
+  }
+  @media (max-width: 900px) {
+    .footer-container {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .footer-container {
+      grid-template-columns: 1fr;
+    }
+  }
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .footer-logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--color-white);
+    letter-spacing: 0.05em;
+  }
+  .footer-desc {
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+  .footer-title {
+    color: var(--color-white);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 8px;
+  }
+  .footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-secondary);
+  }
+  .footer ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer a {
+    color: #CFDDD6;
+    transition: var(--transition);
+  }
+  .footer a:hover {
+    color: var(--color-secondary);
+    padding-left: 4px;
+  }
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .contact-info {
+    line-height: 1.5;
+  }
+  .contact-info strong {
+    color: var(--color-white);
+  }
+
+  .footer-bottom {
+    background-color: #0b110e;
+    padding: 30px 0;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.85rem;
+  }
+  .footer-bottom-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    text-align: center;
+  }
+  .copyright-notice {
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .copyright-notice p {
+    font-weight: 600;
+    color: var(--color-white);
+  }
+  .copyright-details {
+    opacity: 0.7;
+    line-height: 1.5;
+    font-weight: 400 !important;
+  }
+  .footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+  .footer-legal-links a {
+    opacity: 0.8;
+  }
+  .footer-legal-links a:hover {
+    opacity: 1;
+    color: var(--color-secondary);
+    padding: 0;
+  }
+  .separator {
+    color: rgba(255,255,255,0.2);
+  }
+</style>

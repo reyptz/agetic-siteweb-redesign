@@ -1,0 +1,193 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Accueil - AGETIC | Agence des Technologies de l'Information et de la Communication" description="Bienvenue sur le site officiel de l'AGETIC, l'organisme en charge de la transformation numérique, de l'intranet d'État et de la messagerie gouvernementale du Mali.">
+  <main id="main-content">
+    
+    <!-- SECTION HERO -->
+    <section class="hero" aria-label="Présentation générale">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">Moderniser l'État par le Numérique</h1>
+          <p class="hero-subtitle">
+            L'AGETIC conçoit, déploie et administre les infrastructures informatiques et applicatives de l'administration publique malienne pour un service public moderne, souverain et accessible.
+          </p>
+          <div class="hero-actions">
+            <a href="/services" class="btn btn-secondary">Consulter nos services</a>
+            <a href="/contact" class="btn btn-outline" style="border-color: white; color: white;">Prendre rendez-vous</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION CHIFFRES CLÉS -->
+    <section class="section" style="background-color: var(--color-white);" aria-label="Chiffres clés">
+      <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; text-align: center;">
+          <div>
+            <div style="font-size: 3rem; font-weight: 800; color: var(--color-primary);">2005</div>
+            <div style="font-size: 0.95rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase;">Année de création</div>
+          </div>
+          <div>
+            <div style="font-size: 3rem; font-weight: 800; color: var(--color-primary);">+100</div>
+            <div style="font-size: 0.95rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase;">Institutions connectées</div>
+          </div>
+          <div>
+            <div style="font-size: 3rem; font-weight: 800; color: var(--color-primary);">1</div>
+            <div style="font-size: 0.95rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase;">Réseau Intranet Sécurisé</div>
+          </div>
+          <div>
+            <div style="font-size: 3rem; font-weight: 800; color: var(--color-primary);">+10K</div>
+            <div style="font-size: 0.95rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase;">Boîtes mails sécurisées</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION MISSIONS PRINCIPALES -->
+    <section class="section" aria-labelledby="missions-heading">
+      <div class="container">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto 50px;">
+          <h2 id="missions-heading">Nos Domaines d'Intervention</h2>
+          <p style="color: var(--color-text-muted);">
+            L'AGETIC intervient de manière transversale pour accompagner l'ensemble des départements ministériels et organismes publics maliens dans leur transformation digitale.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <!-- Icone SVG Unicolore (Monochrome) -->
+            <div style="width: 48px; height: 48px; color: var(--color-primary); margin-bottom: 20px;" aria-hidden="true">
+              <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+            </div>
+            <h3 class="card-title">Infrastructures Réseaux</h3>
+            <div class="card-content">
+              Conception et déploiement du réseau intranet national de l'administration malienne. Interconnexion des services centraux et régionaux.
+            </div>
+            <a href="/missions" class="card-link">En savoir plus</a>
+          </div>
+
+          <div class="card">
+            <!-- Icone SVG Unicolore -->
+            <div style="width: 48px; height: 48px; color: var(--color-primary); margin-bottom: 20px;" aria-hidden="true">
+              <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <h3 class="card-title">Sécurité des Systèmes</h3>
+            <div class="card-content">
+              Audit de sécurité des systèmes d'information, administration des pare-feux de l'État, protection des données stratégiques gouvernementales.
+            </div>
+            <a href="/missions" class="card-link">En savoir plus</a>
+          </div>
+
+          <div class="card">
+            <!-- Icone SVG Unicolore -->
+            <div style="width: 48px; height: 48px; color: var(--color-primary); margin-bottom: 20px;" aria-hidden="true">
+              <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <h3 class="card-title">Hébergement & Applications</h3>
+            <div class="card-content">
+              Hébergement sécurisé dans les centres de données de l'État et intégration d'applications ministérielles transversales ou dédiées.
+            </div>
+            <a href="/missions" class="card-link">En savoir plus</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION SERVICES PHARES -->
+    <section class="section section-alt" aria-labelledby="services-heading">
+      <div class="container">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto 50px;">
+          <h2 id="services-heading">Services Transversaux Déployés</h2>
+          <p style="color: var(--color-text-muted);">
+            L'AGETIC met à la disposition de l'administration et des citoyens des plateformes structurantes de collaboration et d'archivage.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="flex-direction: row; gap: 20px; align-items: flex-start;">
+            <div style="width: 48px; height: 48px; color: var(--color-primary); flex-shrink: 0;" aria-hidden="true">
+              <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </div>
+            <div>
+              <h3 class="card-title" style="margin-bottom: 8px;">Messagerie Collaboratif de l'État</h3>
+              <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 12px;">
+                Adresse électronique en `.gouv.ml` pour tous les agents de l'administration malienne. Communication unifiée, agendas partagés et sécurisés.
+              </p>
+              <a href="https://collab.gouv.ml" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Accéder à la messagerie</a>
+            </div>
+          </div>
+
+          <div class="card" style="flex-direction: row; gap: 20px; align-items: flex-start;">
+            <div style="width: 48px; height: 48px; color: var(--color-primary); flex-shrink: 0;" aria-hidden="true">
+              <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <div>
+              <h3 class="card-title" style="margin-bottom: 8px;">eGESCO Plus & AGIC</h3>
+              <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 12px;">
+                Solutions intégrées de dématérialisation et de gestion du courrier administratif (eGESCO Plus) ainsi que d'archivage numérique sécurisé (AGIC).
+              </p>
+              <a href="/services" class="btn btn-outline btn-sm">Détail des solutions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION ACTUS & APPELS D'OFFRES -->
+    <section class="section" aria-labelledby="actualites-heading">
+      <div class="container">
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px;">
+          <div>
+            <h2 id="actualites-heading" style="font-size: 1.8rem; margin-bottom: 30px;">Actualités de l'Agence</h2>
+            
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              <article style="border-bottom: 1px solid var(--color-border); padding-bottom: 20px;">
+                <div style="font-size: 0.85rem; color: var(--color-secondary-dark); font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">24 Mai 2026</div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 10px;"><a href="/actualites" style="color: var(--color-primary);">Modernisation des réseaux de l'État : l'AGETIC interconnecte de nouvelles directions régionales</a></h3>
+                <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+                  Dans le cadre du plan de déconcentration numérique, les services régionaux de Ségou et Mopti ont été raccordés avec succès à l'Intranet National de l'Administration.
+                </p>
+              </article>
+
+              <article style="border-bottom: 1px solid var(--color-border); padding-bottom: 20px;">
+                <div style="font-size: 0.85rem; color: var(--color-secondary-dark); font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">10 Avril 2026</div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 10px;"><a href="/actualites" style="color: var(--color-primary);">Renforcement des capacités en cybersécurité : formation des cadres des ministères</a></h3>
+                <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+                  L'AGETIC a organisé une session intensive sur la protection des données de l'État à destination des directeurs des systèmes d'information (DSI) de chaque ministère.
+                </p>
+              </article>
+            </div>
+            <div style="margin-top: 20px;">
+              <a href="/actualites" class="btn btn-outline btn-sm">Toutes les actualités</a>
+            </div>
+          </div>
+
+          <div>
+            <h2 style="font-size: 1.8rem; margin-bottom: 30px;">Appels d'offres</h2>
+            <div style="background-color: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-sm);">
+              <ul style="display: flex; flex-direction: column; gap: 16px;">
+                <li>
+                  <div class="badge badge-primary" style="margin-bottom: 6px;">Ouvert</div>
+                  <h4 style="font-size: 0.95rem; margin-bottom: 4px;"><a href="/appels-offres">AOO N°04/2026/AGETIC</a></h4>
+                  <p style="font-size: 0.85rem; color: var(--color-text-muted);">Fourniture d'équipements réseaux et serveurs informatiques.</p>
+                  <p style="font-size: 0.8rem; font-weight: 700; margin-top: 4px;">Date limite : 25 Juin 2026</p>
+                </li>
+                <li style="border-top: 1px solid var(--color-border); padding-top: 16px;">
+                  <div class="badge badge-danger" style="margin-bottom: 6px;">Clôturé</div>
+                  <h4 style="font-size: 0.95rem; margin-bottom: 4px;"><a href="/appels-offres">AOO N°03/2026/AGETIC</a></h4>
+                  <p style="font-size: 0.85rem; color: var(--color-text-muted);">Maintenance préventive des onduleurs des centres de données.</p>
+                </li>
+              </ul>
+              <div style="margin-top: 20px; border-top: 1px solid var(--color-border); padding-top: 16px;">
+                <a href="/appels-offres" style="font-size: 0.9rem; font-weight: 700; color: var(--color-primary);">Voir tous les avis →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</Layout>

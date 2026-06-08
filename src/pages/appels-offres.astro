@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Marchés Publics & Appels d'Offres - AGETIC | Mali" description="Consultez les avis d'appels d'offres publics et les marchés conclus par l'Agence des Technologies de l'Information et de la Communication (AGETIC).">
+  <main id="main-content">
+    
+    <div class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Fil d'Ariane">
+          <a href="/">Accueil</a> &gt; <span>Marchés Publics</span> &gt; <span>Appels d'offres</span>
+        </nav>
+        <h1>Appels d'Offres & Marchés Publics</h1>
+      </div>
+    </div>
+
+    <section class="section" style="background-color: var(--color-white);">
+      <div class="container">
+        <div style="max-width: 800px; margin-bottom: 40px;">
+          <h2>Avis publics et passation des marchés</h2>
+          <p style="color: var(--color-text-muted);">
+            Conformément à la réglementation sur les marchés publics en République du Mali, l'AGETIC publie ses avis d'appels d'offres (AOO), ses demandes de cotations (DC) et les résultats des attributions provisoires.
+          </p>
+        </div>
+
+        <h3 style="margin-bottom: 20px; color: var(--color-primary-dark);">Appels d'offres en cours</h3>
+        <div class="table-responsive" style="margin-bottom: 50px;">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Référence</th>
+                <th scope="col">Objet de l'appel d'offres</th>
+                <th scope="col">Date de publication</th>
+                <th scope="col">Date limite</th>
+                <th scope="col">Statut</th>
+                <th scope="col">Dossier</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 600;">AOO N°04/2026/AGETIC</td>
+                <td>Fourniture et installation d'équipements de routage et de serveurs haute performance pour le Datacenter National</td>
+                <td>25 Mai 2026</td>
+                <td style="font-weight: 600;">25 Juin 2026 (10h00)</td>
+                <td><span class="badge badge-success">Ouvert</span></td>
+                <td><a href="#" style="color: var(--color-primary); font-weight: 600; text-decoration: underline;">DAO_AOO_04_2026.pdf</a></td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600;">DC N°02/2026/AGETIC</td>
+                <td>Acquisition de consommables informatiques et pièces de rechange d'imprimantes pour les services de l'agence</td>
+                <td>01 Juin 2026</td>
+                <td style="font-weight: 600;">15 Juin 2026 (12h00)</td>
+                <td><span class="badge badge-success">Ouvert</span></td>
+                <td><a href="#" style="color: var(--color-primary); font-weight: 600; text-decoration: underline;">DAO_DC_02_2026.pdf</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-bottom: 20px; color: var(--color-primary-dark);">Derniers marchés attribués et clôturés</h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Référence</th>
+                <th scope="col">Objet de l'appel d'offres</th>
+                <th scope="col">Attributaire provisoire</th>
+                <th scope="col">Montant (FCFA TTC)</th>
+                <th scope="col">Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 600;">AOO N°03/2026/AGETIC</td>
+                <td>Maintenance préventive et corrective des systèmes de climatisation de précision du Datacenter de l'AGETIC</td>
+                <td>SOCIÉTÉ MALIENNE DE CLIMATISATION (SMC)</td>
+                <td>34 500 000 FCFA</td>
+                <td><span class="badge badge-danger">Clôturé</span></td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600;">AOO N°01/2026/AGETIC</td>
+                <td>Fourniture de licences logicielles d'annuaire et de messagerie pour le réseau de l'administration publique</td>
+                <td>AFRIQUE TECHNOLOGIE SERVICES (ATS)</td>
+                <td>124 800 000 FCFA</td>
+                <td><span class="badge badge-danger">Clôturé</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 40px; background-color: var(--color-light); border: 1px solid var(--color-border); padding: 24px; border-radius: var(--radius-md);">
+          <h4 style="color: var(--color-primary); margin-bottom: 8px;">Dépôt des plis</h4>
+          <p style="font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.6;">
+            Les dossiers de candidature complets rédigés en langue française doivent être déposés sous pli fermé en deux (2) exemplaires (un original et une copie) au Secrétariat Général de la Direction Générale de l'AGETIC, sis à la Bibliothèque Nationale, ACI 2000, Bamako, au plus tard aux dates limites indiquées ci-dessus. Tout pli reçu après l'heure limite fixée sera rejeté.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</Layout>

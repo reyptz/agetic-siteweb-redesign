@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Missions et Attributions - AGETIC | Mali" description="Consultez les missions réglementaires et attributions de l'AGETIC Mali, définies par la loi de création de 2005.">
+  <main id="main-content">
+    
+    <div class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Fil d'Ariane">
+          <a href="/">Accueil</a> &gt; <span>L'Agence</span> &gt; <span>Missions & Attributions</span>
+        </nav>
+        <h1>Missions et Attributions</h1>
+      </div>
+    </div>
+
+    <section class="section" style="background-color: var(--color-white);">
+      <div class="container layout-with-sidebar">
+        <div>
+          <h2>Cadre Légal et Réglementaire</h2>
+          <p style="margin-bottom: 25px;">
+            Les missions et attributions de l'<strong>Agence des Technologies de l'Information et de la Communication (AGETIC)</strong> sont régies par la Loi N°05-002 du 10 janvier 2005, portant création de l'agence, et le Décret N°05-001/P-RM fixant son organisation et ses modalités de fonctionnement. Ses attributions s'inscrivent directement dans la mise en œuvre de la Politique Nationale des Technologies de l'Information et de la Communication (PN-TIC) du Mali.
+          </p>
+
+          <h2 style="margin-top: 35px;">Missions Principales</h2>
+          <p style="margin-bottom: 20px;">
+            L'AGETIC a pour mission principale de coordonner, mettre en œuvre et suivre les stratégies et politiques nationales dans le domaine des technologies de l'information et de la communication. À ce titre, elle est chargée de :
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px;">
+            <div style="border-left: 3px solid var(--color-secondary); padding-left: 16px;">
+              <h4 style="color: var(--color-primary-dark); margin-bottom: 4px;">Modernisation de l'Administration Publique</h4>
+              <p style="font-size: 0.95rem; color: var(--color-text-muted);">
+                Concevoir et développer les systèmes d'information, les portails web institutionnels et les outils de gestion pour l'ensemble des ministères et institutions publiques afin d'accroître l'efficacité des services de l'État.
+              </p>
+            </div>
+
+            <div style="border-left: 3px solid var(--color-secondary); padding-left: 16px;">
+              <h4 style="color: var(--color-primary-dark); margin-bottom: 4px;">Déploiement des Infrastructures Numériques de l'État</h4>
+              <p style="font-size: 0.95rem; color: var(--color-text-muted);">
+                Planifier, déployer, exploiter et assurer la maintenance des infrastructures réseaux de l'État malien, notamment le réseau intranet de l'administration, les liaisons spécialisées et les serveurs d'hébergement nationaux.
+              </p>
+            </div>
+
+            <div style="border-left: 3px solid var(--color-secondary); padding-left: 16px;">
+              <h4 style="color: var(--color-primary-dark); margin-bottom: 4px;">Normalisation et Harmonisation</h4>
+              <p style="font-size: 0.95rem; color: var(--color-text-muted);">
+                Définir les normes techniques, les protocoles et les standards applicables aux matériels, réseaux et logiciels acquis par les organismes publics, assurant ainsi la cohérence et l'interopérabilité des systèmes d'information de l'État.
+              </p>
+            </div>
+
+            <div style="border-left: 3px solid var(--color-secondary); padding-left: 16px;">
+              <h4 style="color: var(--color-primary-dark); margin-bottom: 4px;">Sécurité des Systèmes d'Information (Souveraineté)</h4>
+              <p style="font-size: 0.95rem; color: var(--color-text-muted);">
+                Participer à l'élaboration et au contrôle de l'application de la politique nationale de cybersécurité pour protéger les bases de données gouvernementales, les serveurs nationaux et les flux d'informations sensibles contre les menaces numériques.
+              </p>
+            </div>
+
+            <div style="border-left: 3px solid var(--color-secondary); padding-left: 16px;">
+              <h4 style="color: var(--color-primary-dark); margin-bottom: 4px;">Renforcement des Capacités et Formation</h4>
+              <p style="font-size: 0.95rem; color: var(--color-text-muted);">
+                Élaborer et mettre en œuvre des plans de formation aux technologies de l'information pour le personnel de l'administration publique, afin de garantir l'adoption efficace des nouveaux outils numériques par les agents de l'État.
+              </p>
+            </div>
+          </div>
+
+          <h2>Souveraineté Numérique et Axes d'Action</h2>
+          <p style="margin-bottom: 20px;">
+            L'AGETIC concentre son action autour de la souveraineté numérique du Mali. Cette orientation stratégique vise à réduire la dépendance technologique vis-à-vis des infrastructures externes et à maximiser l'autonomie nationale dans le traitement des données sensibles de l'État. Cela se traduit par :
+          </p>
+          <ul style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; padding-left: 20px; list-style-type: square; color: var(--color-text-muted);">
+            <li>L'hébergement des messageries d'État (.gouv.ml) sur des serveurs souverains situés sur le territoire malien.</li>
+            <li>La gestion et la maintenance des serveurs DNS nationaux et l'administration des extensions de domaine de souveraineté.</li>
+            <li>L'interconnexion sécurisée des directions administratives dans les 19 régions et le district de Bamako.</li>
+          </ul>
+        </div>
+
+        <aside class="sidebar" aria-label="Menu de section">
+          <h3 class="sidebar-title">L'Agence</h3>
+          <ul class="sidebar-menu">
+            <li><a href="/a-propos">À propos</a></li>
+            <li><a href="/missions" class="active">Missions & Attributions</a></li>
+            <li><a href="/organisation">Organisation & Équipe</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+</Layout>
