@@ -121,10 +121,28 @@
     border: none;
     background: transparent;
     cursor: pointer;
+    position: relative;
   }
   .nav-link:hover, .nav-link:focus {
     color: var(--color-primary);
     background-color: var(--color-light);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 4px;
+      height: 2px;
+      background-color: var(--color-secondary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .nav-link:hover::after, .nav-link:focus::after {
+      transform: scaleX(1);
+    }
   }
 
   /* Dropdown logic */

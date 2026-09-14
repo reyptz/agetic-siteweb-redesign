@@ -4,7 +4,7 @@
   --color-primary-dark: #003622;
   --color-primary-light: #006642;
   --color-secondary: #C5A059; /* Or / Doré */
-  --color-secondary-dark: #A9833E;
+  --color-secondary-dark: #8A6D2F; /* Contraste AA sur fond clair */
   --color-secondary-light: #DFBD7A;
   --color-danger: #D21F3C;
   --color-dark: #121A16; /* Noir forêt */
@@ -364,8 +364,91 @@ tr:nth-child(even) {
 }
 .badge-primary { background-color: rgba(0, 77, 49, 0.1); color: var(--color-primary); }
 .badge-secondary { background-color: rgba(197, 160, 89, 0.15); color: var(--color-secondary-dark); }
-.badge-success { background-color: rgba(17, 169, 59, 0.1); color: #11A93B; }
+.badge-success { background-color: rgba(17, 169, 59, 0.1); color: #0C7A2E; }
 .badge-danger { background-color: rgba(210, 31, 60, 0.1); color: var(--color-danger); }
+
+/* ============================================================
+   MOTION DESIGN
+   - Révélations au scroll via [data-reveal] (+ IntersectionObserver)
+   - Entrée du hero au chargement (CSS pur)
+   - Compteurs animés via [data-count]
+   - Tout est désactivé si prefers-reduced-motion ou sans JS (html.js-anim)
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Révélation au scroll — nécessite html.js-anim (JS actif) */
+  html.js-anim [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  html.js-anim [data-reveal="fade"]  { transform: none; }
+  html.js-anim [data-reveal="left"]  { transform: translateX(-32px); }
+  html.js-anim [data-reveal="right"] { transform: translateX(32px); }
+  html.js-anim [data-reveal="scale"] { transform: scale(0.94); }
+  html.js-anim [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Entrée du hero au chargement de la page */
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(36px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .hero-title    { animation: hero-rise 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.05s both; }
+  .hero-subtitle { animation: hero-rise 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.18s both; }
+  .hero-actions  { animation: hero-rise 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.32s both; }
+
+  /* Entrée des en-têtes de page internes */
+  .page-intro .container { animation: hero-rise 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+  /* Halo flottant décoratif dans le hero */
+  .hero { position: relative; overflow: hidden; }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 55%;
+    height: 120%;
+    background: radial-gradient(ellipse, rgba(197, 160, 89, 0.14) 0%, transparent 65%);
+    animation: hero-glow 9s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes hero-glow {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(-6%, 8%) scale(1.12); }
+  }
+  .hero .container { position: relative; z-index: 1; }
+
+  /* Micro-interactions */
+  .btn { transition: all var(--transition); }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+
+  .card-link::after {
+    content: '→';
+    transition: transform var(--transition);
+  }
+  .card-link:hover::after { transform: translateX(4px); }
+
+  /* Lien de breadcrumb courant */
+  .breadcrumbs span:last-child { color: var(--color-primary); font-weight: 600; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
 /* --- SIDEBAR LAYOUTS --- */
 .layout-with-sidebar {

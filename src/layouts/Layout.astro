@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -12,6 +13,14 @@ const {
 	title = "AGETIC - Agence des Technologies de l'Information et de la Communication", 
 	description = "Site officiel de l'Agence des Technologies de l'Information et de la Communication (AGETIC) du Mali. Modernisation de l'administration publique." 
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL('/og-image.png', Astro.site);
+
+// Mesure d'audience (ex. Plausible) : chargée uniquement après consentement.
+// Configurer via PUBLIC_ANALYTICS_SRC et PUBLIC_ANALYTICS_DOMAIN (voir .env.example).
+const analyticsSrc = import.meta.env.PUBLIC_ANALYTICS_SRC;
+const analyticsDomain = import.meta.env.PUBLIC_ANALYTICS_DOMAIN;
 ---
 
 <!doctype html>
@@ -20,22 +29,39 @@ const {
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="alternate icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		
 		<!-- SEO Meta Tags -->
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="robots" content="index, follow" />
+		<link rel="canonical" href={canonicalURL} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
 		
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:image" content={ogImageURL} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="AGETIC - Agence des Technologies de l'Information et de la Communication, République du Mali" />
+		<meta property="og:site_name" content="AGETIC" />
+		<meta property="og:locale" content="fr_FR" />
 		
 		<!-- Twitter -->
-		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:title" content={title} />
-		<meta property="twitter:description" content={description} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageURL} />
+		<meta name="twitter:image:alt" content="AGETIC - Agence des Technologies de l'Information et de la Communication, République du Mali" />
+
+		<script is:inline>
+			// Active les animations (classe posée avant le premier rendu pour éviter tout flash)
+			document.documentElement.classList.add('js-anim');
+		</script>
 	</head>
 	<body>
 		<a href="#main-content" class="sr-only">Passer au contenu principal</a>
@@ -45,5 +71,78 @@ const {
 		<slot />
 		
 		<Footer />
+		<CookieConsent />
+
+		{analyticsSrc && analyticsDomain && (
+			<script is:inline define:vars={{ analyticsSrc, analyticsDomain }}>
+				window.addEventListener('agetic:analytics-consent', () => {
+					const s = document.createElement('script');
+					s.defer = true;
+					s.dataset.domain = analyticsDomain;
+					s.src = analyticsSrc;
+					document.head.appendChild(s);
+				}, { once: true });
+			</script>
+		)}
+
+		<script is:inline>
+			// Force HTTPS en production (hors développement local)
+			if (location.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(location.hostname)) {
+				location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+			}
+		</script>
+
+		<script is:inline>
+			// Motion design : révélations au scroll + compteurs animés
+			(function () {
+				if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+				// Éléments taggés [data-reveal] + auto-tag des grilles de cartes et sidebars
+				const revealSet = new Set(document.querySelectorAll('[data-reveal]'));
+				document.querySelectorAll('.grid-3 > *, .grid-2 > *, .layout-with-sidebar > *').forEach((el, i) => {
+					if (!el.hasAttribute('data-reveal')) {
+						el.setAttribute('data-reveal', '');
+						el.style.setProperty('--reveal-delay', (i % 4) * 90 + 'ms');
+					}
+					revealSet.add(el);
+				});
+
+				const io = new IntersectionObserver((entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add('is-revealed');
+							io.unobserve(entry.target);
+						}
+					});
+				}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+				revealSet.forEach((el) => io.observe(el));
+
+				// Compteurs animés : <span data-count="100" data-prefix="+" data-suffix="K">
+				const counters = document.querySelectorAll('[data-count]');
+				if (counters.length) {
+					const format = (v) => new Intl.NumberFormat('fr-FR').format(Math.round(v));
+					const cio = new IntersectionObserver((entries) => {
+						entries.forEach((entry) => {
+							if (!entry.isIntersecting) return;
+							const el = entry.target;
+							cio.unobserve(el);
+							const target = parseFloat(el.dataset.count || '0');
+							const prefix = el.dataset.prefix || '';
+							const suffix = el.dataset.suffix || '';
+							const duration = 1400;
+							const t0 = performance.now();
+							const tick = (now) => {
+								const p = Math.min((now - t0) / duration, 1);
+								const eased = 1 - Math.pow(1 - p, 3);
+								el.textContent = prefix + format(target * eased) + suffix;
+								if (p < 1) requestAnimationFrame(tick);
+							};
+							requestAnimationFrame(tick);
+						});
+					}, { threshold: 0.4 });
+					counters.forEach((el) => cio.observe(el));
+				}
+			})();
+		</script>
 	</body>
 </html>

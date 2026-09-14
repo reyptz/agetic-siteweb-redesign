@@ -1,0 +1,107 @@
+---
+---
+<div class="cookie-consent" id="cookieConsent" role="dialog" aria-live="polite" aria-label="Bandeau de consentement aux cookies" hidden>
+  <div class="cookie-consent-inner container">
+    <p class="cookie-consent-text">
+      Ce site utilise un outil de mesure d'audience pour améliorer nos services. Vous pouvez accepter ou refuser
+      ce suivi anonyme ; votre choix est conservé 12 mois. Consultez notre
+      <a href="/confidentialite">politique de confidentialité</a>.
+    </p>
+    <div class="cookie-consent-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="cookieRefuse">Refuser</button>
+      <button type="button" class="btn btn-primary btn-sm" id="cookieAccept">Accepter</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cookie-consent {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background-color: var(--color-white);
+    border-top: 3px solid var(--color-secondary);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
+    padding: 16px 0;
+  }
+  .cookie-consent[hidden] {
+    display: none;
+  }
+  .cookie-consent-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .cookie-consent-text {
+    flex: 1 1 420px;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    line-height: 1.5;
+  }
+  .cookie-consent-text a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .cookie-consent-actions {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  @media (max-width: 600px) {
+    .cookie-consent-actions {
+      width: 100%;
+    }
+    .cookie-consent-actions .btn {
+      flex: 1;
+    }
+  }
+</style>
+
+<script>
+  const CONSENT_KEY = 'agetic-consent';
+  const CONSENT_TTL_MS = 12 * 30 * 24 * 60 * 60 * 1000; // 12 mois
+
+  function getConsent() {
+    try {
+      const raw = localStorage.getItem(CONSENT_KEY);
+      if (!raw) return null;
+      const { choice, at } = JSON.parse(raw);
+      if (typeof at !== 'number' || Date.now() - at > CONSENT_TTL_MS) return null;
+      return choice;
+    } catch {
+      return null;
+    }
+  }
+
+  function setConsent(choice) {
+    try {
+      localStorage.setItem(CONSENT_KEY, JSON.stringify({ choice, at: Date.now() }));
+    } catch {
+      /* stockage indisponible : le bandeau réapparaîtra */
+    }
+    if (choice === 'accepted') {
+      window.dispatchEvent(new CustomEvent('agetic:analytics-consent'));
+    }
+  }
+
+  const banner = document.getElementById('cookieConsent');
+  if (banner && getConsent() === null) {
+    banner.hidden = false;
+  }
+  if (getConsent() === 'accepted') {
+    window.dispatchEvent(new CustomEvent('agetic:analytics-consent'));
+  }
+
+  document.getElementById('cookieAccept')?.addEventListener('click', () => {
+    setConsent('accepted');
+    if (banner) banner.hidden = true;
+  });
+  document.getElementById('cookieRefuse')?.addEventListener('click', () => {
+    setConsent('refused');
+    if (banner) banner.hidden = true;
+  });
+</script>

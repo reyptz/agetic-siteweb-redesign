@@ -25,24 +25,24 @@ import Layout from '../layouts/Layout.astro';
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                 <div class="form-group">
                   <label for="contactNom" class="form-label">Nom *</label>
-                  <input type="text" id="contactNom" class="form-control" required />
+                  <input type="text" id="contactNom" name="nom" class="form-control" autocomplete="family-name" maxlength="100" required />
                 </div>
                 <div class="form-group">
                   <label for="contactPrenom" class="form-label">Prénom *</label>
-                  <input type="text" id="contactPrenom" class="form-control" required />
+                  <input type="text" id="contactPrenom" name="prenom" class="form-control" autocomplete="given-name" maxlength="100" required />
                 </div>
               </div>
               <div class="form-group">
                 <label for="contactOrg" class="form-label">Ministère / Organisme public</label>
-                <input type="text" id="contactOrg" class="form-control" placeholder="Ex: Ministère de l'Économie" />
+                <input type="text" id="contactOrg" name="organisme" class="form-control" autocomplete="organization" maxlength="200" placeholder="Ex: Ministère de l'Économie" />
               </div>
               <div class="form-group">
                 <label for="contactEmail" class="form-label">Adresse E-mail *</label>
-                <input type="email" id="contactEmail" class="form-control" required />
+                <input type="email" id="contactEmail" name="email" class="form-control" autocomplete="email" maxlength="200" required />
               </div>
               <div class="form-group">
                 <label for="contactSujet" class="form-label">Objet de la demande *</label>
-                <select id="contactSujet" class="form-control" required>
+                <select id="contactSujet" name="sujet" class="form-control" required>
                   <option value="">Sélectionnez un motif</option>
                   <option value="messagerie">Problème Messagerie (.gouv.ml)</option>
                   <option value="hebergement">Demande d'hébergement / VPS</option>
@@ -53,8 +53,14 @@ import Layout from '../layouts/Layout.astro';
               </div>
               <div class="form-group">
                 <label for="contactMessage" class="form-label">Message *</label>
-                <textarea id="contactMessage" class="form-control" required></textarea>
+                <textarea id="contactMessage" name="message" class="form-control" minlength="10" maxlength="5000" required></textarea>
               </div>
+              <!-- Pot de miel anti-spam : invisible pour les humains -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="contactWebsite">Site web</label>
+                <input type="text" id="contactWebsite" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <p id="contactError" role="alert" style="display: none; padding: 12px 16px; background-color: rgba(210, 31, 60, 0.08); border-left: 4px solid var(--color-danger); border-radius: var(--radius-sm); color: #8c1526; font-size: 0.9rem;"></p>
               <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Envoyer le message</button>
             </form>
             <div id="contactSuccess" style="display: none; margin-top: 16px; padding: 16px; background-color: rgba(17, 169, 59, 0.15); border-left: 4px solid #11A93B; border-radius: var(--radius-sm); color: #0b5e20;">
@@ -71,7 +77,7 @@ import Layout from '../layouts/Layout.astro';
             <form id="rdvForm" style="display: flex; flex-direction: column; gap: 16px; background-color: var(--color-light); padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
               <div class="form-group">
                 <label for="rdvInterlocuteur" class="form-label">Service ou Direction ciblé *</label>
-                <select id="rdvInterlocuteur" class="form-control" required>
+                <select id="rdvInterlocuteur" name="service" class="form-control" required>
                   <option value="">Sélectionnez le service</option>
                   <option value="dg">Direction Générale (DG)</option>
                   <option value="dir">Infrastructures & Réseaux (RINA)</option>
@@ -82,11 +88,11 @@ import Layout from '../layouts/Layout.astro';
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                 <div class="form-group">
                   <label for="rdvDate" class="form-label">Date souhaitée *</label>
-                  <input type="date" id="rdvDate" class="form-control" required />
+                  <input type="date" id="rdvDate" name="date" class="form-control" required />
                 </div>
                 <div class="form-group">
                   <label for="rdvHeure" class="form-label">Créneau horaire *</label>
-                  <select id="rdvHeure" class="form-control" required>
+                  <select id="rdvHeure" name="heure" class="form-control" required>
                     <option value="">Sélectionnez l'heure</option>
                     <option value="09:00">09h00 - 10h00</option>
                     <option value="10:30">10h30 - 11h30</option>
@@ -97,8 +103,14 @@ import Layout from '../layouts/Layout.astro';
               </div>
               <div class="form-group">
                 <label for="rdvMotif" class="form-label">Objet précis de la réunion *</label>
-                <input type="text" id="rdvMotif" class="form-control" placeholder="Ex: Cadrage interconnexion DSI" required />
+                <input type="text" id="rdvMotif" name="motif" class="form-control" maxlength="300" placeholder="Ex: Cadrage interconnexion DSI" required />
               </div>
+              <!-- Pot de miel anti-spam : invisible pour les humains -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="rdvWebsite">Site web</label>
+                <input type="text" id="rdvWebsite" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <p id="rdvError" role="alert" style="display: none; padding: 12px 16px; background-color: rgba(210, 31, 60, 0.08); border-left: 4px solid var(--color-danger); border-radius: var(--radius-sm); color: #8c1526; font-size: 0.9rem;"></p>
               <button type="submit" class="btn btn-secondary" style="align-self: flex-start;">Soumettre la demande de RDV</button>
             </form>
             <div id="rdvSuccess" style="display: none; margin-top: 16px; padding: 16px; background-color: rgba(17, 169, 59, 0.15); border-left: 4px solid #11A93B; border-radius: var(--radius-sm); color: #0b5e20;">
@@ -123,27 +135,91 @@ import Layout from '../layouts/Layout.astro';
   </main>
 </Layout>
 
+<style>
+  /* Pot de miel : positionné hors de l'écran (jamais display:none, détecté par les bots) */
+  .hp-field {
+    position: absolute;
+    left: -100vw;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>
+
 <script>
-  // Script de validation simulée (Conformément au fonctionnement statique d'Astro)
-  const contactForm = document.getElementById('contactForm');
-  const contactSuccess = document.getElementById('contactSuccess');
-  
-  if (contactForm && contactSuccess) {
-    contactForm.addEventListener('submit', (e) => {
+  // Validation côté client + protection anti-spam (pot de miel et délai minimal de saisie)
+  const FORM_LOADED_AT = Date.now();
+  const MIN_FILL_TIME_MS = 3000;
+
+  function isBotSubmission(form) {
+    const honeypot = form.querySelector('input[name="website"]');
+    if (honeypot && honeypot.value.trim() !== '') return true;
+    return Date.now() - FORM_LOADED_AT < MIN_FILL_TIME_MS;
+  }
+
+  function showError(el, message) {
+    if (!el) return;
+    el.textContent = message;
+    el.style.display = message ? 'block' : 'none';
+  }
+
+  function handleFormSubmit(form, errorEl, successEl, validate) {
+    if (!form || !successEl) return;
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      contactForm.style.display = 'none';
-      contactSuccess.style.display = 'block';
+      showError(errorEl, '');
+
+      // Soumission silencieusement acceptée pour les bots : pas de retour d'information
+      if (isBotSubmission(form)) {
+        form.style.display = 'none';
+        successEl.style.display = 'block';
+        return;
+      }
+
+      const message = validate ? validate(form) : '';
+      if (message) {
+        showError(errorEl, message);
+        errorEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      form.style.display = 'none';
+      successEl.style.display = 'block';
     });
   }
 
-  const rdvForm = document.getElementById('rdvForm');
-  const rdvSuccess = document.getElementById('rdvSuccess');
+  handleFormSubmit(
+    document.getElementById('contactForm'),
+    document.getElementById('contactError'),
+    document.getElementById('contactSuccess'),
+    (form) => {
+      const email = form.querySelector('#contactEmail').value.trim();
+      const message = form.querySelector('#contactMessage').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        return 'Veuillez saisir une adresse e-mail valide (ex : nom@ministere.gouv.ml).';
+      }
+      if (message.length < 10) {
+        return 'Votre message est trop court : veuillez décrire votre demande (10 caractères minimum).';
+      }
+      return '';
+    }
+  );
 
-  if (rdvForm && rdvSuccess) {
-    rdvForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      rdvForm.style.display = 'none';
-      rdvSuccess.style.display = 'block';
-    });
-  }
+  handleFormSubmit(
+    document.getElementById('rdvForm'),
+    document.getElementById('rdvError'),
+    document.getElementById('rdvSuccess'),
+    (form) => {
+      const date = form.querySelector('#rdvDate').value;
+      if (date) {
+        const chosen = new Date(date + 'T00:00:00');
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (chosen < today) {
+          return 'La date souhaitée ne peut pas être dans le passé.';
+        }
+      }
+      return '';
+    }
+  );
 </script>

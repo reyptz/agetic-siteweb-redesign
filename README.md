@@ -1,46 +1,26 @@
-# Astro Starter Kit: Basics
+# AGETIC — Site institutionnel
 
-```sh
-npm create astro@latest -- --template basics
-```
+Site statique Astro de l'Agence des Technologies de l'Information et de la Communication (République du Mali).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commandes
 
-## 🚀 Project Structure
+| Commande          | Action                                            |
+| :---------------- | :------------------------------------------------ |
+| `npm install`     | Installe les dépendances                          |
+| `npm run dev`     | Serveur de développement sur `localhost:4321`     |
+| `npm run build`   | Génère le site de production dans `./dist/`       |
+| `npm run preview` | Prévisualise le build en local                    |
+| `npm run og:image`| Régénère `public/og-image.png` depuis `scripts/og-image.svg` |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Configuration
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+- **Domaine canonique** : `site` dans `astro.config.mjs` (utilisé pour le sitemap, les URLs canoniques et les balises Open Graph).
+- **Mesure d'audience** : variables `PUBLIC_ANALYTICS_SRC` et `PUBLIC_ANALYTICS_DOMAIN` (voir `.env.example`). Le script n'est injecté qu'après consentement via le bandeau cookies. Ne jamais commiter de vraies clés — les variables `PUBLIC_*` sont embarquées dans le bundle client ; les secrets n'ont pas leur place dans ce dépôt.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Sécurité et conformité
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `public/_headers` : HSTS + en-têtes de sécurité (Netlify / Cloudflare Pages).
+- `public/.htaccess` : redirection HTTP → HTTPS et mêmes en-têtes pour Apache.
+- Sur d'autres hébergeurs : activer la redirection HTTPS et HSTS côté serveur/console. Un script de repli redirige aussi `http:` → `https:` côté client.
+- Consentement cookies : `src/components/CookieConsent.astro` (localStorage, 12 mois, événement `agetic:analytics-consent`).
+- Formulaires (`/contact`) : validation client, pot de miel (`website`) et délai minimal de saisie. Si un backend est ajouté, brancher un captcha (ex. Cloudflare Turnstile) côté serveur.

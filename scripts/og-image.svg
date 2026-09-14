@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#004D31"/>
+      <stop offset="1" stop-color="#121A16"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fond -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Drapeau malien (bande supérieure) -->
+  <rect x="0" y="0" width="400" height="14" fill="#11A93B"/>
+  <rect x="400" y="0" width="400" height="14" fill="#F9E218"/>
+  <rect x="800" y="0" width="400" height="14" fill="#E41E26"/>
+
+  <!-- Liseré doré -->
+  <rect x="80" y="150" width="90" height="6" fill="#C5A059"/>
+
+  <!-- Logo texte -->
+  <text x="80" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="110" font-weight="800" fill="#FFFFFF" letter-spacing="6">AGETIC</text>
+
+  <!-- Nom complet -->
+  <text x="80" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="600" fill="#DFBD7A">Agence des Technologies de l'Information</text>
+  <text x="80" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="600" fill="#DFBD7A">et de la Communication</text>
+
+  <!-- Slogan -->
+  <text x="80" y="465" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#CFDDD6">Moderniser l'État par le Numérique</text>
+
+  <!-- Mention République du Mali -->
+  <text x="80" y="555" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#FFFFFF" opacity="0.85" letter-spacing="3">RÉPUBLIQUE DU MALI</text>
+
+  <!-- Écusson décoratif (bouclier) -->
+  <g transform="translate(1000,180)" opacity="0.9">
+    <path d="M60 0 L120 22 L120 95 C120 135 92 165 60 180 C28 165 0 135 0 95 L0 22 Z" fill="none" stroke="#C5A059" stroke-width="6"/>
+    <path d="M60 30 L92 44 L92 92 C92 118 76 138 60 148 C44 138 28 118 28 92 L28 44 Z" fill="#C5A059" opacity="0.25"/>
+    <path d="M60 30 L92 44 L92 92 C92 118 76 138 60 148 C44 138 28 118 28 92 L28 44 Z" fill="none" stroke="#C5A059" stroke-width="4"/>
+    <!-- Circuit stylisé -->
+    <polyline points="45,105 60,90 75,105" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="60" cy="72" r="5" fill="#FFFFFF"/>
+    <line x1="60" y1="77" x2="60" y2="90" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
